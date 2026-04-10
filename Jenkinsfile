@@ -20,7 +20,13 @@ pipeline {
         stage('Test') {
             steps {
                 echo "Testler çalıştırılıyor..."
-                sh 'cd src && npm test'
+                sh """
+                    docker run --rm \
+                        -v \$(pwd)/src:/app \
+                        -w /app \
+                        node:18-alpine \
+                        sh -c "npm install && npm test"
+                """
             }
         }
 
